@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#121b17">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="دفتر الداعية">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<script>try{const t=localStorage.getItem('dua_theme');if(t)document.documentElement.dataset.theme=t}catch(_){}</script>
+<title>دفتر الداعية</title>
+<style>
+:root{--bg:#f6f3ea;--card:#fff;--tx:#1d2b24;--mu:#44544b;--pr:#1f6b4f;--ac:#b8892b;--bd:#e2dccb;--dg:#b3382c;box-sizing:border-box;padding-top:var(--safe-area-inset-top,env(safe-area-inset-top,0px));padding-bottom:var(--safe-area-inset-bottom,env(safe-area-inset-bottom,0px))}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121b17;--card:#1b2822;--tx:#e8efe9;--mu:#c3d3c9;--pr:#4fb88c;--ac:#d9aa4a;--bd:#2c3d35;--dg:#ee7a6d;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#121b17;--card:#1b2822;--tx:#e8efe9;--mu:#c3d3c9;--pr:#4fb88c;--ac:#d9aa4a;--bd:#2c3d35;--dg:#ee7a6d;color-scheme:dark}
+*{box-sizing:border-box}html,body{margin:0}
+body{font-size:16px;background:var(--bg);color:var(--tx);font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",sans-serif;line-height:1.6}
+.wrap{max-width:720px;margin:auto;padding:12px}
+h1{margin:4px 0;font-size:20px;color:var(--pr)}
+.verse{background:var(--card);border:1px solid var(--bd);border-right:4px solid var(--ac);border-radius:10px;padding:10px 12px;margin:8px 0;font-size:16px;color:var(--ac);text-align:center}
+.verse small{display:block;color:var(--mu);font-size:12px}
+nav{display:flex;gap:6px;overflow-x:auto;padding:4px 0}
+nav button{white-space:nowrap;border:1px solid var(--bd);background:var(--card);color:var(--tx);padding:7px 12px;border-radius:20px;font:inherit;cursor:pointer}
+nav button.on{background:var(--pr);color:#fff;border-color:var(--pr)}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:10px 12px;margin:8px 0}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.mu{color:var(--mu);font-size:14px}
+.badge{display:inline-block;font-size:12px;background:var(--ac);color:#1d1d1d;border-radius:10px;padding:1px 9px;margin:0 10px;vertical-align:middle;line-height:1.6;white-space:nowrap}
+.nm{unicode-bidi:isolate}
+.hd{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.today{background:var(--card);border:1px solid var(--ac);border-radius:10px;padding:8px 12px;margin:8px 0}
+.today .it{padding:4px 0;border-top:1px dashed var(--bd);cursor:pointer}
+.today .it:first-of-type{border-top:0}
+.mw{position:relative;width:100%;min-width:0}
+.mw input,.mw textarea{padding-inline-end:44px}
+.mic{position:absolute;inset-inline-end:6px;top:50%;transform:translateY(-50%);width:32px;height:32px;border-radius:50%;border:1px solid var(--bd);background:var(--card);color:var(--tx);cursor:pointer;font-size:15px;padding:0;line-height:1}
+.mic.ta{top:8px;transform:none}
+.mic.on{background:var(--dg);color:#fff;border-color:var(--dg);animation:pl 1s infinite}
+@keyframes pl{50%{opacity:.55}}
+button.b{background:var(--pr);color:#fff;border:0;border-radius:8px;padding:8px 14px;font:inherit;cursor:pointer}
+button.g{background:none;border:1px solid var(--bd);color:var(--tx);border-radius:8px;padding:5px 10px;font:inherit;cursor:pointer}
+button.d{color:var(--dg)}
+input,select,textarea{width:100%;padding:8px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx);font:inherit}
+textarea{min-height:70px}
+label{display:block;font-size:14px;font-weight:600;color:var(--tx);margin:8px 0 2px}
+.chk{display:flex;flex-wrap:wrap;gap:4px 12px;max-height:140px;overflow:auto;border:1px solid var(--bd);border-radius:8px;padding:6px}
+.chk label{display:flex;gap:4px;align-items:center;margin:0;color:var(--tx);font-size:14px}.chk input{width:auto}
+.modal{position:fixed;inset:0;background:#0009;display:flex;align-items:flex-end;justify-content:center;z-index:9}
+.modal>div{background:var(--card);width:100%;max-width:720px;max-height:90%;overflow:auto;border-radius:14px 14px 0 0;padding:14px}
+.done{text-decoration:line-through;color:var(--mu)}.dts{margin-top:8px}.dt{padding:6px 0;border-top:1px dashed var(--bd);font-size:16px;line-height:1.7}.dt b{color:var(--pr)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="hd"><h1>🌙 دفتر الداعية <span id="me" onclick="setMe()" style="cursor:pointer;color:var(--ac)"></span></h1><button class="g" id="thm" onclick="toggleTheme()" title="الوضع الداكن / الفاتح">🌓</button></div>
+<div class="verse" id="verse"></div>
+<div id="today"></div>
+<nav id="nav"></nav>
+<div id="main"></div>
+</div>
+<div id="modal"></div>
+<script>
+const e=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const base=()=>({people:[],appts:[],visits:[],khuruj:[],recv:[],tasks:[],specs:[],taskTypes:['زيارات','تعليم','ذكر','دعوة','استقبال'],deeds:['صلاة الفجر في جماعة','أذكار الصباح','أذكار المساء','ورد من القرآن','صلاة الضحى','صدقة ولو بالقليل','زيارة مريض أو أخ','صلة رحم','الاستغفار ١٠٠ مرة','صلاة الوتر'],done:{},notif:{on:true,t:'08:00'}});
+let db=base();
+try{const j=localStorage.getItem('dua_db');if(j)db=Object.assign(base(),JSON.parse(j))}catch(_){}
+db.notif=Object.assign(base().notif,db.notif||{});
+const save=()=>{try{localStorage.setItem('dua_db',JSON.stringify(db))}catch(_){}schedSoon()};
+const PR=['الفجر','الظهر','العصر','المغرب','العشاء'];
+const wd=d=>d?new Date(d+'T00:00').toLocaleDateString('ar-EG',{weekday:'long'}):'';
+const fd=d=>d?wd(d)+' '+d:'';
+const ret=(s,n)=>{if(!s||!n)return '';const d=new Date(s+'T00:00:00Z');d.setUTCDate(d.getUTCDate()+ +n);return d.toISOString().slice(0,10)};
+const S=a=>({t:'s',o:a});
+const P={
+people:{t:'الأشخاص',v:['وَادْعُ إِلَىٰ سَبِيلِ رَبِّكَ بِالْحِكْمَةِ وَالْمَوْعِظَةِ الْحَسَنَةِ','النحل ١٢٥'],ico:'👥',
+ f:[['name','الاسم','t'],['kind','النوع','s',['طالب','شيخ']],['mosque','المسجد التابع له','t'],['contact','وسيلة التواصل (هاتف / واتساب ...)','t'],
+ ['stage','المرحلة التعليمية','s',['ابتدائي','إعدادي','ثانوي','جامعي','معهد / أزهري'],r=>r.kind==='طالب'],
+ ['grade','الصف','s',['الصف الأول','الصف الثاني','الصف الثالث','الصف الرابع','الصف الخامس','الصف السادس'],r=>r.kind==='طالب'],
+ ['spec','التخصص (اكتب جديد أو اختر)','l','specs',r=>r.kind==='طالب']],
+ ti:r=>'<span class="nm">'+e(r.name)+'</span><span class="badge">'+e(r.kind)+'</span>',h:1,sub:r=>[r.mosque,r.contact,r.stage,r.grade,r.spec].filter(Boolean).join(' · ')},
+appts:{t:'مواعيد مهمة',v:['إِنَّ الصَّلَاةَ كَانَتْ عَلَى الْمُؤْمِنِينَ كِتَابًا مَّوْقُوتًا','النساء ١٠٣'],
+ f:[['title','الموعد','t'],['date','التاريخ','d'],['when','قبل / بعد','s',['بعد','قبل']],['prayer','الصلاة','s',PR],['notes','ملاحظات','a']],
+ ti:r=>r.title,sub:r=>fd(r.date)+' — '+(r.when||'')+' صلاة '+(r.prayer||'')+(r.notes?' · '+r.notes:''),sort:r=>r.date},
+visits:{t:'الزيارات',v:['مَن سَلَكَ طَرِيقًا يَلْتَمِسُ فِيهِ عِلْمًا سَهَّلَ اللَّهُ لَهُ طَرِيقًا إِلَى الْجَنَّةِ','حديث شريف'],
+ f:[['date','تاريخ الزيارة','d'],['leader','مسؤول الزيارة','l','people'],['receiver','الشخص الذي يستقبل الزيارة','l','people'],['notes','ملاحظات الزيارة','a']],
+ ti:r=>r.receiver?'زيارة إلى '+r.receiver:([...(r.who||[]),...(r.more?[r.more]:[])].join('، ')||'زيارة'),sub:r=>[r.leader?'المسؤول: '+r.leader:'',fd(r.date),r.notes].filter(Boolean).join(' · '),sort:r=>r.date},
+khuruj:{t:'الخروج في سبيل الله',v:['وَالَّذِينَ جَاهَدُوا فِينَا لَنَهْدِيَنَّهُمْ سُبُلَنَا','العنكبوت ٦٩'],
+ f:[['name','اسم الجماعة','t'],['sheikh','الشيخ المسؤول','t'],['members','الأشخاص الخارجون (اكتب الاسم واضغط إضافة)','c'],['mosque','المسجد الخارج فيه','t'],['village','القرية','t'],['start','تاريخ الخروج','d'],['days','مدة الخروج','u']],
+ ti:r=>r.name,sub:r=>['الشيخ: '+(r.sheikh||'-'),r.mosque,r.village,(r.members||[]).join('، '),r.days?'المدة: '+r.days+' يوم':'',r.start&&r.days?'الخروج: '+fd(r.start)+' ← الرجوع: '+fd(ret(r.start,r.days)):''].filter(Boolean).join(' · '),sort:r=>r.start||''},
+recv:{t:'استقبال جماعات',v:['وَتَعَاوَنُوا عَلَى الْبِرِّ وَالتَّقْوَىٰ','المائدة ٢'],
+ f:[['name','اسم الجماعة','t'],['start','موعد الاستقبال','d'],['end','موعد الانتهاء','d'],['mosque','المسجد المستقبل','t']],
+ ti:r=>r.name,sub:r=>'من '+fd(r.start)+' إلى '+fd(r.end)+(r.mosque?' · '+r.mosque:''),sort:r=>r.start},
+tasks:{t:'التكليفات',v:['كُلُّكُمْ رَاعٍ وَكُلُّكُمْ مَسْئُولٌ عَنْ رَعِيَّتِهِ','حديث شريف'],
+ f:[['person','الشخص','l','people'],['task','المهمة (زيارات / تعليم / ذكر ...)','l','taskTypes'],['notes','ملاحظات','a']],
+ ti:r=>'<span class="nm">'+e(r.person)+'</span><span class="badge">'+e(r.task)+'</span>',h:1,sub:r=>r.notes||''},
+deeds:{t:'إسلاميات',v:['فَاسْتَبِقُوا الْخَيْرَاتِ','البقرة ١٤٨']},
+backup:{t:'الإعدادات',v:['إِنَّا نَحْنُ نَزَّلْنَا الذِّكْرَ وَإِنَّا لَهُ لَحَافِظُونَ','الحجر ٩']}};
+let cur='people',q='';
+const nav=$=>{document.getElementById('nav').innerHTML=Object.keys(P).map(k=>`<button class="${k===cur?'on':''}" onclick="go('${k}')">${P[k].ico||''} ${P[k].t}</button>`).join('')};
+function go(k){cur=k;q='';draw()}
+function showMe(){document.getElementById('me').textContent=db.me?'— '+db.me:'(اكتب اسمك ✎)'}
+function setMe(){modal(`<h3>اسم الداعية</h3><input id="mn" value="${e(db.me||'')}" placeholder="اكتب اسمك"><div class="row" style="margin-top:12px"><button class="b" onclick="db.me=document.getElementById('mn').value.trim();save();closeM();showMe()">حفظ</button><button class="g" onclick="closeM()">إلغاء</button></div>`)}
+function listHTML(){const p=P[cur];let L=db[cur].map((r,i)=>[r,i]);if(p.sort)L.sort((a,b)=>(p.sort(b[0])||'').localeCompare(p.sort(a[0])||''));
+ if(q){const n=nz(q);L=L.filter(([r])=>nz(JSON.stringify(r)).includes(n))}
+ return L.map(([r,i])=>`<div class="card"><div class="row"><div onclick="tgl(${i})" style="flex:1;cursor:pointer;font-size:17px"><b>${OP[cur+i]?'▾':'◂'} ${p.h?p.ti(r):e(p.ti(r))}</b></div><div>${cur==='people'?`<button class="g" onclick="detail(${i})">📝 ${(r.notes||[]).length}</button> `:''}<button class="g" onclick="openForm(${i})">✎</button> <button class="g d" onclick="del(${i})">🗑</button></div></div>${OP[cur+i]?dets(r):''}</div>`).join('')||'<p class="mu">لا توجد بيانات بعد.</p>'}
+function draw(){stopMic();showMe();nav();renderToday();const p=P[cur];document.getElementById('verse').innerHTML=e(p.v[0])+'<small>'+e(p.v[1])+'</small>';
+ const m=document.getElementById('main');
+ if(cur==='deeds')return deeds(m);if(cur==='backup')return backup(m);
+ m.innerHTML=`<div class="row"><button class="b" onclick="openForm(-1)">+ إضافة</button><input data-search="1" style="max-width:55%" placeholder="بحث..." value="${e(q)}" oninput="q=this.value;document.getElementById('lst').innerHTML=listHTML()"></div><div id="lst">${listHTML()}</div>`;addMics(m)}
+const OP={};
+function tgl(i){OP[cur+i]=!OP[cur+i];draw()}
+function dets(r){let h='<div class="dts">';P[cur].f.forEach(([k,l,t])=>{let v=r[k];if(Array.isArray(v))v=v.join('، ');if(v===undefined||v==='')return;if(t==='u')v+=' يوم';if(t==='d')v=fd(v);h+=`<div class="dt"><b>${e(l.replace(/\s*\(.*\)/,''))}:</b> <span style="white-space:pre-wrap">${e(v)}</span></div>`});
+ if(cur==='khuruj'&&r.start&&r.days)h+=`<div class="dt"><b>موعد الرجوع:</b> ${e(fd(ret(r.start,r.days)))}</div>`;
+ if(cur==='visits'&&(r.who||r.more))h+=`<div class="dt"><b>الأشخاص:</b> ${e([...(r.who||[]),r.more].filter(Boolean).join('، '))}</div>`;
+ return h+'</div>'}
+function del(i){if(confirm('حذف هذا العنصر؟')){Object.keys(OP).forEach(k=>delete OP[k]);db[cur].splice(i,1);save();draw()}}
+function lst(src){return src==='people'?db.people.map(x=>x.name):db[src]}
+function openForm(i){const p=P[cur],r=i<0?{kind:'طالب'}:db[cur][i];
+ let h=`<h3>${i<0?'إضافة':'تعديل'} — ${p.t}</h3>`;
+ p.f.forEach(([k,l,t,o])=>{const v=r[k]??'';h+=`<div class="fld" data-k="${k}"><label>${l}</label>`;
+  if(t==='t')h+=`<input name="${k}" value="${e(v)}">`;
+  if(t==='d')h+=`<input type="date" name="${k}" value="${e(v)}">`;
+  if(t==='a')h+=`<textarea name="${k}">${e(v)}</textarea>`;
+  if(t==='s')h+=`<select name="${k}" onchange="vis()">${o.map(x=>`<option ${x===v?'selected':''}>${x}</option>`).join('')}</select>`;
+  if(t==='l')h+=`<input name="${k}" list="dl_${k}" value="${e(v)}"><datalist id="dl_${k}">${lst(o).map(x=>`<option value="${e(x)}">`).join('')}</datalist>`;
+  if(t==='p')h+=`<div class="chk">${db.people.map(x=>`<label><input type="checkbox" name="${k}" value="${e(x.name)}" ${(v||[]).includes(x.name)?'checked':''}>${e(x.name)}</label>`).join('')||'<span class="mu">أضف أشخاصًا أولًا</span>'}</div>`;
+  if(t==='c')h+=`<div id="chips_${k}" class="chk"></div><div class="row" style="margin-top:6px"><input id="ci_${k}" placeholder="اكتب اسمًا" onkeydown="if(event.key==='Enter'){event.preventDefault();addC('${k}')}"><button type="button" class="b" onclick="addC('${k}')" style="white-space:nowrap">+ إضافة</button></div><input type="hidden" name="${k}" value="${e(JSON.stringify(Array.isArray(v)?v:[]))}">`;
+  if(t==='u')h+=`<div class="chk" style="gap:6px">${[['٣ أيام',3],['٤٠ يوم',40],['٤ شهور',120]].map(x=>`<button type="button" class="g" onclick="setD(${x[1]})">${x[0]}</button>`).join('')}</div><input type="number" min="1" name="${k}" value="${e(v)}" placeholder="أو حدد عدد الأيام" oninput="rt()" style="margin-top:6px"><div id="retd" class="mu" style="margin-top:4px"></div>`;
+  h+='</div>'});
+ h+=`<div class="row" style="margin-top:12px"><button class="b" onclick="sv(${i})">حفظ</button><button class="g" onclick="closeM()">إلغاء</button></div>`;
+ modal(h);vis();P[cur].f.forEach(x=>{if(x[2]==='c')cdraw(x[0])});document.querySelectorAll('#modal input[type=date]').forEach(x=>x.oninput=rt);rt()}
+function vals(){const o={};document.querySelectorAll('#modal [name]').forEach(el=>{if(el.type==='checkbox'){(o[el.name]=o[el.name]||[]);if(el.checked)o[el.name].push(el.value)}else o[el.name]=el.value.trim()});return o}
+function cget(k){return JSON.parse(document.querySelector('#modal [name='+k+']').value||'[]')}
+function cset(k,a){document.querySelector('#modal [name='+k+']').value=JSON.stringify(a);cdraw(k)}
+function cdraw(k){document.getElementById('chips_'+k).innerHTML=cget(k).map((n,i)=>`<button type="button" class="g" onclick="rmC('${k}',${i})">${e(n)} ✕</button>`).join('')||'<span class="mu">لم تُضف أسماء بعد</span>'}
+function addC(k){const i=document.getElementById('ci_'+k),v=i.value.trim();if(!v)return;const a=cget(k);a.push(v);i.value='';cset(k,a)}
+function rmC(k,i){const a=cget(k);a.splice(i,1);cset(k,a)}
+function setD(n){document.querySelector('#modal [name=days]').value=n;rt()}
+function rt(){const el=document.getElementById('retd');if(!el)return;const o=vals(),r=ret(o.start,o.days);el.textContent=r?'📅 موعد الرجوع: '+fd(r):(o.days?'اختر تاريخ الخروج لحساب موعد الرجوع':'')}
+function vis(){const o=vals();P[cur].f.forEach(([k,l,t,a,w])=>{const c=w||(typeof a==='function'?a:null);if(c)document.querySelector(`.fld[data-k="${k}"]`).style.display=c(o)?'':'none'})}
+function sv(i){const o=vals();const f=P[cur].f;f.forEach(([k,l,t])=>{if(t==='c')o[k]=JSON.parse(o[k]||'[]')});
+ f.forEach(([k,l,t,a,w])=>{const c=w||(typeof a==='function'?a:null);if(c&&!c(o))delete o[k];
+  if(t==='l'&&a!=='people'&&o[k]&&!db[a].includes(o[k]))db[a].push(o[k])});
+ const first=f[0][0];if(!o[first]&&f[0][2]==='t'){alert('الاسم مطلوب');return}
+ if(!f.some(([k,l,t])=>t!=='s'&&o[k]&&(!Array.isArray(o[k])||o[k].length))){alert('املأ خانة واحدة على الأقل');return}
+ if(cur==='people'&&i>=0){const on=db.people[i].name,nn=o.name;if(on&&nn&&on!==nn){db.visits.forEach(v=>{if(v.leader===on)v.leader=nn;if(v.receiver===on)v.receiver=nn});db.tasks.forEach(t=>{if(t.person===on)t.person=nn})}}
+ if(i<0)db[cur].push(o);else db[cur][i]=Object.assign(db[cur][i],o);
+ save();closeM();draw()}
+function detail(i){const r=db.people[i];
+ modal(`<h3>${e(r.name)} <span class="badge">${e(r.kind)}</span></h3><div class="mu">${e([r.mosque,r.contact,r.stage,r.grade,r.spec].filter(Boolean).join(' · '))}</div>
+ <label>ملاحظة جديدة (زيارة، موضوع تم الحديث فيه ...)</label><textarea id="nt"></textarea>
+ <button class="b" style="margin:6px 0" onclick="addN(${i})">+ إضافة ملاحظة</button>
+ ${(r.notes||[]).map((n,j)=>`<div class="card"><div class="row"><span class="mu">${e(n.d)}</span><button class="g d" onclick="delN(${i},${j})">🗑</button></div>${e(n.t)}</div>`).join('')||'<p class="mu">لا توجد ملاحظات.</p>'}
+ <button class="g" onclick="closeM();draw()">إغلاق</button>`)}
+function addN(i){const t=document.getElementById('nt').value.trim();if(!t)return;(db.people[i].notes=db.people[i].notes||[]).unshift({d:td(),t});save();detail(i)}
+function delN(i,j){db.people[i].notes.splice(j,1);save();detail(i)}
+function deeds(m){const d=td(),dn=db.done[d]||[];
+ m.innerHTML=`<div class="card"><b>أعمالي الصالحة اليوم</b> <span class="mu">${fd(d)} — ${dn.length}/${db.deeds.length}</span></div>`+
+ db.deeds.map((t,i)=>`<div class="card row"><label style="margin:0;display:flex;gap:8px;align-items:center;color:var(--tx);font-size:16px;flex:1"><input type="checkbox" style="width:auto" ${dn.includes(i)?'checked':''} onchange="tg('${d}',${i})"><span class="${dn.includes(i)?'done':''}">${e(t)}</span></label><button class="g d" onclick="dd(${i})">🗑</button></div>`).join('')+
+ `<div class="row" style="margin-top:8px"><input id="nd" placeholder="عمل صالح جديد"><button class="b" onclick="ad()">+</button></div>`;addMics(m)}
+function tg(d,i){const a=db.done[d]=db.done[d]||[];const k=a.indexOf(i);k<0?a.push(i):a.splice(k,1);save();draw()}
+function ad(){const v=document.getElementById('nd').value.trim();if(v){db.deeds.push(v);save();draw()}}
+function dd(i){if(confirm('حذف هذا العمل؟')){db.deeds.splice(i,1);Object.keys(db.done).forEach(k=>{db.done[k]=db.done[k].filter(x=>x!==i).map(x=>x>i?x-1:x)});save();draw()}}
+function rs(s){try{const j=JSON.parse(s);if(!j||typeof j!=='object')throw 0;if(confirm('سيتم استبدال البيانات الحالية. متأكد؟')){db=Object.assign(base(),j);db.notif=Object.assign(base().notif,db.notif||{});save();draw();alert('تم الاسترجاع')}}catch(_){alert('الملف غير صالح')}}
+function fl(el){const f=el.files[0];if(!f)return;const r=new FileReader();r.onload=()=>rs(r.result);r.readAsText(f)}
+function modal(h){stopMic();document.getElementById('modal').innerHTML=`<div class="modal" onclick="if(event.target===this)closeM()"><div>${h}</div></div>`;addMics(document.getElementById('modal'))}
+function closeM(){stopMic();document.getElementById('modal').innerHTML=''}
+
+/* ===== المنصة (ويب / أندرويد) ===== */
+const NATIVE=!!(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform());
+const PL=n=>(window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins[n])||null;
+const ds=x=>x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0');
+const td=()=>ds(new Date());
+const nz=s=>String(s||'').replace(/[\u064B-\u065F\u0670\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').toLowerCase();
+const hid=s=>{let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))|0;return Math.abs(h)%2000000000+1};
+
+/* ===== الوضع الداكن / الفاتح ===== */
+function curTheme(){return document.documentElement.dataset.theme||(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}
+function metaTheme(){const m=document.querySelector('meta[name=theme-color]');if(m)m.content=curTheme()==='dark'?'#121b17':'#f6f3ea'}
+function toggleTheme(){const n=curTheme()==='dark'?'light':'dark';document.documentElement.dataset.theme=n;try{localStorage.setItem('dua_theme',n)}catch(_){}metaTheme()}
+
+/* ===== المايك: تحويل الصوت إلى نص ===== */
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+let REC=null,RBTN=null,NREC=null;
+function stopMic(){
+ if(REC){const r=REC;REC=null;try{r.onend=null;r.stop()}catch(_){}}
+ if(NREC){NREC=null;const s=PL('SpeechRecognition');if(s){try{Promise.resolve(s.stop()).catch(()=>{})}catch(_){}try{Promise.resolve(s.removeAllListeners()).catch(()=>{})}catch(_){}}}
+ if(RBTN){RBTN.classList.remove('on');RBTN=null}
+}
+function mic(btn,el){
+ if(NATIVE)return micNative(btn,el);
+ if(!SR){alert('المتصفح ده مش بيدعم تحويل الصوت إلى نص. جرّب Chrome أو Edge أو Safari.');return}
+ if(REC&&RBTN===btn){const o=el.hasAttribute('data-search');stopMic();if(o){q=el.value.trim();draw()}return}
+ stopMic();
+ const once=el.hasAttribute('data-search');
+ let base=el.value.trim(),quiet=0;
+ const r=new SR();r.lang='ar-EG';r.interimResults=true;r.continuous=false;
+ REC=r;RBTN=btn;btn.classList.add('on');
+ r.onresult=ev=>{let t='';for(let i=0;i<ev.results.length;i++)t+=ev.results[i][0].transcript;quiet=0;el.value=(base?base+' ':'')+t.trim()};
+ r.onerror=ev=>{
+  if(ev.error==='no-speech'){if(++quiet>=2)stopMic();return}
+  if(ev.error==='aborted')return;
+  stopMic();
+  if(ev.error==='not-allowed'||ev.error==='service-not-allowed')alert('لازم تسمح للمتصفح باستخدام المايك.');
+  else if(ev.error==='network')alert('تحويل الصوت إلى نص محتاج اتصال بالإنترنت.');
+ };
+ r.onend=()=>{
+  if(REC!==r)return;
+  base=el.value.trim();
+  if(once){stopMic();q=el.value.trim();draw();return}
+  try{r.start()}catch(_){stopMic()}
+ };
+ try{r.start()}catch(_){stopMic()}
+}
+async function micNative(btn,el){
+ const S=PL('SpeechRecognition');
+ if(!S){alert('ميزة المايك مش متاحة في النسخة دي.');return}
+ const once=el.hasAttribute('data-search');
+ if(NREC&&RBTN===btn){stopMic();if(once){q=el.value.trim();draw()}return}
+ stopMic();
+ try{
+  const a=await S.available();
+  if(a&&a.available===false){alert('خدمة التعرف على الصوت مش متوفرة على الجهاز. تأكد إن تطبيق Google مثبّت ومحدّث.');return}
+  let p=await S.checkPermissions();
+  if(!p||p.speechRecognition!=='granted')p=await S.requestPermissions();
+  if(!p||p.speechRecognition!=='granted'){alert('لازم تسمح للتطبيق باستخدام المايك من إعدادات الجهاز.');return}
+ }catch(err){alert('تعذّر تشغيل المايك.');return}
+ const token={};NREC=token;RBTN=btn;btn.classList.add('on');
+ let base=el.value.trim(),got=false,empty=0;
+ const startOne=async()=>{got=false;try{await S.start({language:'ar-EG',maxResults:1,partialResults:true,popup:false})}catch(err){if(NREC===token){stopMic();alert('تعذّر تشغيل المايك.')}}};
+ try{await S.removeAllListeners()}catch(_){}
+ S.addListener('partialResults',d=>{if(NREC!==token)return;const t=d&&d.matches&&d.matches[0];if(t){got=true;el.value=(base?base+' ':'')+String(t).trim()}});
+ S.addListener('listeningState',d=>{
+  if(NREC!==token||!d||d.status!=='stopped')return;
+  base=el.value.trim();
+  if(once){stopMic();q=el.value.trim();draw();return}
+  if(got)empty=0;else if(++empty>=2){stopMic();return}
+  setTimeout(()=>{if(NREC===token)startOne()},250);
+ });
+ startOne();
+}
+function addMics(root){
+ root.querySelectorAll('input,textarea').forEach(el=>{
+  if(el.closest('.mw')||el.readOnly)return;
+  if(el.tagName==='INPUT'&&(el.getAttribute('type')||'text').toLowerCase()!=='text')return;
+  const w=document.createElement('div');w.className='mw';w.style.maxWidth=el.style.maxWidth;el.style.maxWidth='';
+  el.parentNode.insertBefore(w,el);w.appendChild(el);
+  const b=document.createElement('button');b.type='button';b.className='mic'+(el.tagName==='TEXTAREA'?' ta':'');
+  b.textContent='🎤';b.title='إملاء بالصوت';b.onclick=()=>mic(b,el);w.appendChild(b);
+ });
+}
+
+/* ===== مواعيد اليوم ===== */
+function itemsFor(d){
+ const L=[];
+ db.appts.forEach(r=>{if(r.date===d)L.push({id:'appts|'+r.title+'|'+d,tab:'appts',t:'📌 موعد: '+r.title,s:[r.when&&r.prayer?r.when+' صلاة '+r.prayer:'',r.notes].filter(Boolean).join(' · ')})});
+ db.visits.forEach(r=>{if(r.date===d)L.push({id:'visits|'+P.visits.ti(r)+'|'+d,tab:'visits',t:'🚶 '+P.visits.ti(r),s:[r.leader?'المسؤول: '+r.leader:'',r.notes].filter(Boolean).join(' · ')})});
+ db.khuruj.forEach(r=>{
+  if(r.start===d)L.push({id:'khs|'+r.name+'|'+d,tab:'khuruj',t:'🕌 خروج جماعة «'+r.name+'» النهاردة',s:[r.sheikh?'الشيخ: '+r.sheikh:'',r.mosque].filter(Boolean).join(' · ')});
+  if(r.start&&r.days&&ret(r.start,r.days)===d)L.push({id:'khr|'+r.name+'|'+d,tab:'khuruj',t:'🏠 رجوع جماعة «'+r.name+'» النهاردة',s:''});
+ });
+ db.recv.forEach(r=>{
+  if(r.start===d)L.push({id:'rcs|'+r.name+'|'+d,tab:'recv',t:'🤝 استقبال جماعة «'+r.name+'» النهاردة',s:r.mosque||''});
+  if(r.end===d)L.push({id:'rce|'+r.name+'|'+d,tab:'recv',t:'✅ آخر يوم في استقبال جماعة «'+r.name+'»',s:''});
+ });
+ return L;
+}
+const todayItems=()=>itemsFor(td());
+function renderToday(){
+ const L=todayItems(),el=document.getElementById('today');if(!el)return;
+ el.innerHTML=L.length?`<div class="today"><b>🔔 النهاردة — ${e(fd(td()))}</b>`+L.map(it=>`<div class="it" onclick="go('${it.tab}')">${e(it.t)}${it.s?`<div class="mu">${e(it.s)}</div>`:''}</div>`).join('')+'</div>':'';
+}
+
+/* ===== الإشعارات ===== */
+async function askPerm(){
+ if(NATIVE){const LN=PL('LocalNotifications');if(!LN)return false;try{let p=await LN.checkPermissions();if(p.display!=='granted')p=await LN.requestPermissions();return p.display==='granted'}catch(_){return false}}
+ if(!('Notification' in window))return false;
+ if(Notification.permission==='granted')return true;
+ if(Notification.permission==='denied')return false;
+ try{return (await Notification.requestPermission())==='granted'}catch(_){return false}
+}
+function notify(t,b,tag){
+ const o={body:b,tag:tag,lang:'ar',dir:'rtl',icon:'icons/icon-192.png'};
+ const f=()=>{try{new Notification(t,o)}catch(_){}};
+ try{if(navigator.serviceWorker&&navigator.serviceWorker.getRegistration)navigator.serviceWorker.getRegistration().then(r=>r?r.showNotification(t,o):f()).catch(f);else f()}catch(_){f()}
+}
+/* ويب: عند فتح التطبيق / كل دقيقة */
+function checkToday(force){
+ if(NATIVE||!db.notif.on||!('Notification' in window)||Notification.permission!=='granted')return;
+ const d=td(),L=todayItems();let sent={};
+ try{sent=JSON.parse(localStorage.getItem('dua_nt')||'{}')}catch(_){}
+ if(sent.d!==d)sent={d:d,k:[]};
+ L.forEach(it=>{if(force||!sent.k.includes(it.id)){notify('دفتر الداعية — النهاردة',it.t+(it.s?'\n'+it.s:''),it.id);if(!sent.k.includes(it.id))sent.k.push(it.id)}});
+ try{localStorage.setItem('dua_nt',JSON.stringify(sent))}catch(_){}
+}
+/* أندرويد: جدولة إشعارات مسبقة (تشتغل والتطبيق مقفول) */
+let schT=null;
+function schedSoon(){if(!NATIVE)return;clearTimeout(schT);schT=setTimeout(schedAll,600)}
+async function schedAll(){
+ const LN=PL('LocalNotifications');if(!LN)return;
+ try{
+  const pend=await LN.getPending();
+  if(pend&&pend.notifications&&pend.notifications.length)await LN.cancel({notifications:pend.notifications.map(n=>({id:n.id}))});
+  if(!db.notif.on)return;
+  const pm=await LN.checkPermissions();if(pm.display!=='granted')return;
+  const [h,mi]=String(db.notif.t||'08:00').split(':').map(Number),now=new Date(),out=[],used={};
+  for(let k=0;k<=90;k++){
+   const t=new Date();t.setHours(12,0,0,0);t.setDate(t.getDate()+k);
+   const at=new Date(t.getFullYear(),t.getMonth(),t.getDate(),h||0,mi||0,0);if(at<=now)continue;
+   itemsFor(ds(t)).forEach(it=>{let id=hid(it.id);while(used[id])id++;used[id]=1;out.push({id:id,title:'دفتر الداعية — النهاردة',body:it.t+(it.s?'\n'+it.s:''),schedule:{at:at,allowWhileIdle:true},extra:{tab:it.tab}})});
+  }
+  if(out.length)await LN.schedule({notifications:out});
+ }catch(_){}
+}
+async function nativeNow(title,body){
+ const LN=PL('LocalNotifications');if(!LN)return;
+ await LN.schedule({notifications:[{id:2147000000+Math.floor(Math.random()*400000),title:title,body:body,schedule:{at:new Date(Date.now()+1500),allowWhileIdle:true}}]});
+}
+async function setNotif(v){
+ db.notif.on=v;save();
+ if(v){const ok=await askPerm();if(!ok)alert('الإشعارات مقفولة للتطبيق. فعّلها من إعدادات الجهاز / المتصفح وبعدين جرّب تاني.');else{schedSoon();checkToday(false)}}
+}
+function setNT(v){if(!/^\d\d:\d\d$/.test(v))return;db.notif.t=v;save()}
+async function testNotif(){
+ const ok=await askPerm();
+ if(!ok){alert('الإشعارات مقفولة. فعّلها من إعدادات الجهاز / المتصفح وبعدين جرّب تاني.');return}
+ if(NATIVE)await nativeNow('دفتر الداعية','الإشعارات شغالة ✅');else notify('دفتر الداعية','الإشعارات شغالة ✅','test');
+}
+
+/* ===== النسخ الاحتياطي ===== */
+async function ex(){
+ const txt=JSON.stringify(db,null,1),name='dua-backup-'+td()+'.json';
+ if(NATIVE){
+  const FS=PL('Filesystem'),SH=PL('Share');
+  try{const r=await FS.writeFile({path:name,data:txt,directory:'CACHE',encoding:'utf8'});await SH.share({title:'نسخة دفتر الداعية',files:[r.uri],dialogTitle:'احفظ النسخة في…'})}
+  catch(err){const m=String(err&&err.message||err);if(!/cancel|dismiss/i.test(m))alert('تعذّر التصدير: '+m)}
+  return;
+ }
+ if(window.showSaveFilePicker){
+  try{const h=await showSaveFilePicker({suggestedName:name,types:[{description:'JSON',accept:{'application/json':['.json']}}]});const w=await h.createWritable();await w.write(txt);await w.close();return}
+  catch(err){if(err&&err.name==='AbortError')return}
+ }
+ const b=new Blob([txt],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();a.remove();
+}
+async function exDocs(){
+ const FS=PL('Filesystem');if(!FS)return;const name='dua-backup-'+td()+'.json';
+ try{await FS.writeFile({path:'DuaBackup/'+name,data:JSON.stringify(db,null,1),directory:'DOCUMENTS',encoding:'utf8',recursive:true});alert('اتحفظت النسخة في: المستندات / DuaBackup / '+name)}
+ catch(err){alert('تعذّر الحفظ في المستندات ('+(err&&err.message||err)+'). استخدم «تصدير ملف» واختار المكان من قائمة المشاركة.')}
+}
+function backup(m){
+ m.innerHTML=`<div class="card"><b>🔔 التنبيهات</b>
+ <p class="mu">${NATIVE?'التنبيه بيوصلك صباح كل يوم فيه موعد، حتى لو التطبيق مقفول.':'في النسخة الويب التنبيه بيظهر أول ما تفتح التطبيق. للتنبيه والتطبيق مقفول استخدم نسخة الأندرويد (APK).'}</p>
+ <label style="display:flex;gap:8px;align-items:center;color:var(--tx);font-size:16px"><input type="checkbox" style="width:auto" ${db.notif.on?'checked':''} onchange="setNotif(this.checked)"> تفعيل تنبيه مواعيد اليوم</label>
+ <label>وقت التنبيه</label><input type="time" value="${e(db.notif.t)}" onchange="setNT(this.value)">
+ <div class="row" style="margin-top:10px"><button class="b" onclick="testNotif()">🔔 تجربة إشعار</button></div></div>
+ <div class="card"><b>النسخ الاحتياطي</b><p class="mu">${NATIVE?'«تصدير» بيفتح قائمة المشاركة وتختار منها المكان (ملفات، درايف، واتساب ...). «حفظ في المستندات» بيحفظها في مجلد المستندات.':'التصدير بيسألك فين تحطّ الملف لو المتصفح بيدعم ده.'} والاستيراد يرجّع بياناتك من الملف.</p>
+ <div class="row" style="gap:8px;flex-wrap:wrap;justify-content:flex-start"><button class="b" onclick="ex()">⬇ تصدير ملف</button>${NATIVE?'<button class="b" onclick="exDocs()">📁 حفظ في المستندات</button>':''}<label class="g" style="margin:0;cursor:pointer;color:var(--tx)">⬆ استيراد ملف<input type="file" accept=".json,application/json" hidden onchange="fl(this)"></label></div></div>
+ <div class="card"><button class="g d" onclick="if(confirm('مسح كل البيانات؟')){db=base();save();draw()}">مسح كل البيانات</button></div>`;
+}
+
+/* ===== تشغيل ===== */
+let lastDay=td();
+function tick(){if(td()!==lastDay){lastDay=td();renderToday()}checkToday(false)}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){tick();schedSoon()}});
+function initWeb(){
+ metaTheme();
+ setInterval(tick,60000);
+ try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(_){}
+ if('serviceWorker' in navigator&&/^https?:/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{});
+ checkToday(false);
+}
+async function initNative(){
+ metaTheme();
+ setInterval(tick,60000);
+ const AP=PL('App');
+ if(AP&&AP.addListener)AP.addListener('backButton',()=>{
+  if(document.querySelector('#modal .modal')){closeM();return}
+  if(cur!=='people'){go('people');return}
+  AP.exitApp();
+ });
+ const LN=PL('LocalNotifications');
+ if(LN){try{
+  LN.addListener('localNotificationActionPerformed',a=>{const t=a&&a.notification&&a.notification.extra&&a.notification.extra.tab;if(t&&P[t])go(t)});
+  if(db.notif.on&&!localStorage.getItem('dua_np')){localStorage.setItem('dua_np','1');await askPerm()}
+ }catch(_){}}
+ schedAll();
+}
+
+draw();
+if(NATIVE)initNative();else initWeb();
+</script>
+</body>
+</html>

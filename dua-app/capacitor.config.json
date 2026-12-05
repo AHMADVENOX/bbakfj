@@ -1,0 +1,9 @@
+{
+  "appId": "com.dua.notebook",
+  "appName": "دفتر الداعية",
+  "webDir": "www",
+  "backgroundColor": "#121b17",
+  "plugins": {
+    "SystemBars": { "insetsHandling": "css" }
+  }
+}
